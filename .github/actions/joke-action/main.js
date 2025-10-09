@@ -2,9 +2,13 @@ const getJoke = require("./joke");
 const core = require("@actions/core");
 
 async function run() {
-  const joke = await getJoke();
-  console.log(joke);
-  core.setOutput("joke-output", joke);
+  try {
+    const joke = await getJoke();
+    console.log(`Joke: ${joke}`);
+    core.setOutput("joke-output", joke);
+  } catch (error) {
+    core.setFailed(`Failed to fetch joke: ${error.message}`);
+  }
 }
 
 run();
