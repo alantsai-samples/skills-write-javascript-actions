@@ -21,7 +21,7 @@ jobs:
         uses: ./.github/actions/joke-action
 
       - name: Comment with joke
-        uses: actions/github-script@v7
+        uses: actions/github-script@v8
         with:
           script: |
             const joke = `${{ steps.joke.outputs.joke-output }}`;
